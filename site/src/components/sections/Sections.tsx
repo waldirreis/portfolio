@@ -156,11 +156,11 @@ export function CaseBI() {
   );
 }
 
-function Lista({ titulo, itens }: { titulo: string; itens: string[] }) {
+function Lista({ titulo, itens, cols }: { titulo: string; itens: string[]; cols?: boolean }) {
   return (
     <div>
       <h3 className="font-display text-lg font-semibold">{titulo}</h3>
-      <ul className="mt-3 space-y-2 text-muted leading-relaxed">
+      <ul className={`mt-3 gap-x-10 gap-y-2 text-muted leading-relaxed ${cols ? "grid md:grid-cols-2" : "grid"}`}>
         {itens.map((d) => <li key={d} className="flex gap-2"><span className="text-accent" aria-hidden>✓</span><span>{d}</span></li>)}
       </ul>
     </div>
@@ -171,14 +171,10 @@ export function CaseERP() {
   const c = p.caseERP;
   return (
     <Section id="software" title={c.titulo} intro={c.subtitulo}>
-      <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-        {c.numeros.map((n) => (
-          <div key={n.valor} className="bg-surface px-5 py-5">
-            <dd className="font-display text-3xl font-semibold text-accent">{n.valor}</dd>
-            <dt className="mt-1 text-sm text-muted">{n.label}</dt>
-          </div>
-        ))}
-      </dl>
+      <div className="inline-flex items-baseline gap-4 rounded-2xl border border-line bg-surface px-6 py-5">
+        <span className="font-display text-5xl font-semibold text-accent">{c.numeros[0].valor}</span>
+        <span className="max-w-xs text-muted">{c.numeros[0].label}</span>
+      </div>
 
       <div className="mt-12 grid items-start gap-10 md:grid-cols-2">
         <div className="border-l-2 border-accent pl-4">
@@ -204,10 +200,8 @@ export function CaseERP() {
         ))}
       </div>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-3">
-        <Lista titulo="Funcionalidades complementares" itens={c.complementares} />
-        <Lista titulo="Arquitetura e segurança" itens={c.seguranca} />
-        <Lista titulo="Resultados alcançados" itens={c.resultados} />
+      <div className="mt-12">
+        <Lista titulo="Arquitetura e segurança" itens={c.seguranca} cols />
       </div>
 
       <blockquote className="mt-12 rounded-2xl border border-line bg-surface p-6">

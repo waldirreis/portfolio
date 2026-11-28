@@ -62,9 +62,7 @@ export const perfil = {
     subtitulo:
       "Sistema web de gestão farmacêutica desenvolvido para digitalizar e otimizar a comercialização de medicamentos controlados. O projeto nasceu de uma necessidade real de balcão e evoluiu para uma solução integrada, conectando atendimento, estoque, rastreabilidade e responsabilidade técnica.",
     numeros: [
-      { valor: "90%", label: "Redução no tempo de atendimento até a concretização da venda" },
-      { valor: "Zero", label: "Retrabalho do responsável técnico no processo automatizado" },
-      { valor: "FEFO", label: "Venda sugere primeiro o lote com vencimento mais próximo" },
+      { valor: "90%", label: "de redução no tempo de atendimento até a concretização da venda" },
     ],
     problema:
       "O processo de venda de medicamentos controlados era predominantemente manual. Os dados da venda precisavam ser preenchidos à mão, tornando o atendimento lento, aumentando a possibilidade de erros e gerando retrabalho para o responsável técnico, especialmente em um ambiente sujeito a exigências regulatórias.",
@@ -72,15 +70,11 @@ export const perfil = {
       "Desenvolvi uma aplicação web que centraliza o processo de venda em uma única interface, com operação otimizada para teclado e foco na agilidade do atendimento.",
     solucaoItens: [
       ["Atendimento em tela única", "fluxo simplificado para registrar vendas com rapidez."],
+      ["Consulta por composição", "identificação de medicamentos correlacionados pela composição."],
       ["Gestão de estoque", "baixa transacional e controle por lotes e vencimentos."],
       ["Impressão inteligente de etiquetas", "layouts adaptáveis à quantidade de medicamentos e lotes."],
       ["Relatórios e pós-venda", "consultas e acompanhamento das operações realizadas."],
       ["Módulo do responsável técnico", "centralização das atividades de conferência e controle."],
-    ],
-    complementares: [
-      "Consulta e identificação de medicamentos correlacionados pela composição.",
-      "Sugestão de venda priorizando lotes com vencimento mais próximo, seguindo a lógica FEFO (First Expire, First Out).",
-      "Geração otimizada de etiquetas conforme a quantidade de itens e lotes envolvidos na operação.",
     ],
     seguranca: [
       "Autenticação com gerenciamento de sessões no servidor.",
@@ -89,18 +83,13 @@ export const perfil = {
       "Autorização de operações por PIN do vendedor, com bloqueio progressivo após tentativas inválidas.",
       "Trilha completa de auditoria, com exportação dos registros em CSV.",
     ],
-    resultados: [
-      "90% de redução no tempo de atendimento até a concretização da venda.",
-      "Eliminação do retrabalho operacional do responsável técnico relacionado ao processo automatizado.",
-      "Redução de inconsistências e riscos de inconformidade regulatória, por meio da padronização e rastreabilidade das operações.",
-    ],
     diferencial:
-      "Mais do que digitalizar uma rotina, o SmartFarma WR transformou um processo manual e fragmentado em um fluxo integrado, com foco em produtividade, segurança operacional e conformidade regulatória.",
+      "Mais do que digitalizar uma rotina, o SmartFarma WR transformou um processo manual e fragmentado em um fluxo integrado, com foco em produtividade, segurança operacional e conformidade regulatória. Cada tela foi pensada a partir da experiência de quem está no balcão e de quem está sendo atendido: menos digitação e menos chance de erro para o atendente, menos tempo de espera para o cliente.",
     stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL / SQLite", "ReportLab", "pdfplumber", "HTML/CSS/JS"],
     imagens: [
       { src: "/img/erp-3.png", alt: "Tela de atendimento: cliente, medicamento e lote, e conferência das etiquetas, com atalhos de teclado" },
       { src: "/img/erp-2.png", alt: "Relatórios gerenciais: vendas por mês e desempenho por vendedor (dados fictícios)" },
-      { src: "/img/erp-1.png", alt: "Pós-venda: aniversariantes do mês com dados fictícios" },
+      { src: "/img/erp-funcionarios.png", alt: "Funcionários e acessos: equipe cadastrada e permissões por módulo (dados fictícios)" },
     ],
   },
   trajetoria: [

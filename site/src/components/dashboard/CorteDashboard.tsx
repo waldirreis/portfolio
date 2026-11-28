@@ -119,11 +119,8 @@ export default function CorteDashboard() {
         <Card title="Mapa de dispersão" subtitle={`% Prod. Atribuído × % Atribuição por ${grupo} · tamanho = executado`}>
           <DispersaoChart data={grupos} />
         </Card>
-        <Card title="Improdutivo" subtitle="Menor é melhor · referência 5%">
+        <Card title="Improdutivo" subtitle="Menor é melhor · referência 5%" className="lg:col-span-2">
           <RankingChart data={grupos} k="pctImprodutivo" meta={5} menorMelhor />
-        </Card>
-        <Card title="Pago × Executado" subtitle="Efetividade da ação: clientes que pagaram após o corte">
-          <RankingChart data={grupos} k="pctPagoExec" />
         </Card>
       </div>
     </div>
