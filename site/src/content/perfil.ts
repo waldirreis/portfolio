@@ -11,10 +11,13 @@ export const perfil = {
     "Nos últimos anos, ampliei minha atuação no universo da tecnologia, descobrindo uma nova paixão pelo desenvolvimento de soluções. Atualmente, curso Análise e Desenvolvimento de Sistemas e desenvolvo aplicações web próprias, aprofundando meus conhecimentos em programação, arquitetura de soluções e engenharia de dados.",
     "Acredito na tecnologia como um instrumento de transformação dos negócios e busco integrar minha experiência em gestão e Analytics à construção de soluções tecnológicas cada vez mais eficientes e escaláveis.",
   ],
+  headline: "Conecto negócio, dados e tecnologia para transformar desafios em resultados.",
+  heroTexto:
+    "Administrador, especialista em Ciência de Dados, com mais de 15 anos de experiência no setor de energia, atuando na liderança de projetos, gestão de equipes e transformação de processos por meio de dados e tecnologia.",
   destaques: [
-    { valor: "+8,6 p.p.", label: "de ROI no 1º ano do Smart Collection" },
+    { valor: "+8,6 p.p.", label: "de evolução no ROI do Smart Collection (2024 vs. 2023)" },
     { valor: "7 meses", label: "de payback do projeto" },
-    { valor: "15+ anos", label: "de negócio, dados e gestão de projetos" },
+    { valor: "15+ anos", label: "de experiência em negócio, dados e gestão de projetos" },
   ],
   contato: {
     email: "waldir.reis2@gmail.com",
@@ -25,23 +28,26 @@ export const perfil = {
     curriculo: "/curriculo-waldir-reis.pdf",
   },
   powerup: {
-    titulo: "No palco do Google Cloud Power UP 2025",
+    titulo: "No palco do Google Cloud Power UP",
+    intro: "Apresentação de um case de transformação da cobrança com inteligência de dados e modelos preditivos.",
     texto: [
-      "Fui convidado a representar o Grupo Equatorial no Power UP 2025, em São Paulo, um evento do Google Cloud exclusivo para o setor de energia e utilities, e apresentei o case do Smart Collection: a solução de cobrança que gerenciei, construída na Google Cloud com modelos preditivos.",
-      "O resultado financeiro projetado para cinco anos foi alcançado em apenas um ano de operação, um desempenho quatro vezes superior ao esperado. Uma conquista do time Equatorial e Accenture.",
+      "Fui convidado a representar o Grupo Equatorial no Google Cloud Power UP, em São Paulo, evento voltado ao setor de energia e utilities. Na ocasião, apresentei os resultados do Smart Collection, solução de cobrança que gerenciei, desenvolvida na Google Cloud e apoiada por modelos preditivos.",
+      "O projeto superou significativamente as expectativas: o resultado financeiro projetado para cinco anos foi alcançado em apenas um ano de operação, desempenho quatro vezes superior ao horizonte inicialmente previsto.",
+      "Uma conquista construída em conjunto pelas equipes Equatorial e Accenture.",
     ],
     numeros: [
-      { valor: "+8,6 p.p.", label: "ROI 2024 vs 2023" },
-      { valor: "7 meses", label: "Payback" },
-      { valor: "4×", label: "acima do esperado" },
+      { valor: "+8,6 p.p.", label: "de evolução do ROI em 2024, comparado a 2023" },
+      { valor: "7 meses", label: "de payback" },
+      { valor: "4×", label: "o resultado financeiro projetado para cinco anos alcançado no primeiro ano" },
     ],
     porAcao: [
       { acao: "Reaviso", pp: "+12,02" },
-      { acao: "Simbólico", pp: "+5,04" },
+      { acao: "Corte simbólico", pp: "+5,04" },
       { acao: "Visita", pp: "+3,57" },
       { acao: "Recorte", pp: "+1,77" },
       { acao: "Corte", pp: "+0,61" },
     ],
+    legendaFotos: "Registros da participação no Google Cloud Power UP 2025.",
     fotos: [
       { src: "/img/powerup-roi.jpg", alt: "Waldir apresentando os resultados de ROI do Smart Collection no palco do Power UP 2025" },
       { src: "/img/powerup-motivadores.jpg", alt: "Apresentação dos motivadores do projeto no Power UP 2025" },
@@ -49,13 +55,27 @@ export const perfil = {
     ],
   },
   caseBI: {
-    problema:
-      "Sete distribuidoras executando milhares de ações de corte e recorte por dia, sem visão única de quanto foi gerado, atribuído às equipes, executado e efetivamente pago, nem de quem estava abaixo da meta.",
-    solucao:
-      "Painel diário em Power BI sobre o Snowflake, com meta × executado × potencial por dia, mês, distribuidora e regional, funil gerado → atribuído → executado → pago, produtividade por faixa de débito e mapa de dispersão para achar regionais fora da curva.",
+    titulo: "Painel diário de corte e recorte",
+    intro: "Inteligência operacional para acompanhar a execução da cobrança e apoiar decisões diárias.",
+    contexto: [
+      "Desenvolvi um painel gerencial em Power BI, integrado ao Snowflake, para acompanhar o desempenho das operações de corte e recorte em sete distribuidoras do Grupo Equatorial.",
+      "A versão original é utilizada diariamente na gestão de cobrança. Nesta demonstração, reproduzi sua estrutura com dados fictícios e filtros interativos, preservando a lógica de análise sem expor informações operacionais.",
+    ],
+    problema: [
+      "As sete distribuidoras executavam milhares de ações de corte e recorte diariamente, mas não havia uma visão consolidada que permitisse acompanhar, em um único ambiente, o volume gerado, a distribuição das demandas às equipes, a execução das ações e a efetiva arrecadação.",
+      "Essa fragmentação dificultava a identificação de desvios de produtividade e de equipes ou regionais abaixo das metas.",
+    ],
+    solucao: "Um painel gerencial com visão diária, mensal e comparativa, integrando indicadores operacionais e financeiros.",
+    recursos: [
+      ["Meta × Executado × Potencial", "acompanhamento do desempenho por dia, mês, distribuidora e regional."],
+      ["Funil operacional", "rastreamento das etapas gerado → atribuído → executado → pago."],
+      ["Produtividade", "análise por faixa de débito e desempenho das equipes."],
+      ["Análise geográfica", "identificação de regionais com resultados fora do padrão por meio de mapas e análises de dispersão."],
+      ["Filtros interativos", "exploração dos indicadores por diferentes dimensões operacionais."],
+    ],
     impacto:
-      "Virou o rito diário da gestão de cobrança: desvios aparecem no mesmo dia e as equipes de campo são realocadas antes de a meta do mês ficar comprometida.",
-    stack: ["Power BI", "DAX", "SQL", "Snowflake", "Modelagem dimensional"],
+      "O painel passou a integrar o rito diário de acompanhamento da cobrança, permitindo identificar desvios com maior agilidade e apoiar a realocação de equipes de campo antes que os resultados comprometessem as metas mensais.",
+    stack: ["Power BI", "Snowflake", "SQL"],
   },
   caseERP: {
     titulo: "SmartFarma WR",
@@ -138,9 +158,10 @@ export const perfil = {
     { curso: "Bacharelado em Administração", instituicao: "UNDB / FACEM", periodo: "2011 – 2016" },
   ],
   competencias: [
-    { grupo: "BI & Dados", itens: ["Power BI", "DAX", "SQL / PL-SQL", "Snowflake", "BigQuery", "ETL", "Excel avançado"] },
-    { grupo: "Desenvolvimento", itens: ["Python", "FastAPI", "SQLAlchemy", "Streamlit", "Next.js / React", "TypeScript", "Git"] },
-    { grupo: "Negócio", itens: ["Cobrança e recuperação de crédito", "KPIs e metas", "Estratégia comercial", "Gestão de projetos", "SAP Comercial / CRM"] },
+    { grupo: "Inteligência de negócio", itens: ["Power BI", "DAX", "SQL / PL-SQL", "Excel"] },
+    { grupo: "Exploração e integração de dados", itens: ["Snowflake", "BigQuery", "ETL"] },
+    { grupo: "Automação e desenvolvimento de aplicações", itens: ["Python", "Streamlit", "FastAPI", "SQLAlchemy", "Next.js / TypeScript", "Git"] },
+    { grupo: "Negócio e gestão", itens: ["Gestão de projetos e equipes", "KPIs e metas", "Estratégia comercial", "Cobrança e recuperação de crédito", "SAP Comercial / CRM"] },
   ],
   idiomas: "Português nativo · Inglês intermediário · Espanhol básico",
 };

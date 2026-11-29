@@ -51,13 +51,12 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:pt-20 md:grid-cols-[1.35fr_1fr]">
         <div>
           <p className="text-muted">{p.nome} · {p.local}</p>
-          <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            Negócio, dados e tecnologia.
-            <span className="block text-accent">Conectados para gerar resultados.</span>
+          <h1 className="mt-4 font-display text-[2.4rem] font-bold leading-[1.04] tracking-tight sm:text-6xl">
+            {p.headline}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">{p.resumo[0]}</p>
+          <p className="mt-6 max-w-xl text-lg text-muted">{p.heroTexto}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#bi" className="rounded-xl bg-accent px-5 py-3 font-semibold text-bg hover:brightness-110">Ver o dashboard</a>
+            <a href="#bi" className="rounded-xl bg-accent px-5 py-3 font-semibold text-bg hover:brightness-110">Ver projetos de BI</a>
             <a href="#contato" className="rounded-xl border border-accent px-5 py-3 font-semibold text-accent hover:bg-accent hover:text-bg">Falar comigo</a>
             <a href={p.contato.curriculo} className="rounded-xl border border-line px-5 py-3 font-semibold hover:border-accent">Baixar currículo</a>
           </div>
@@ -73,10 +72,11 @@ export function Hero() {
         </div>
       </div>
       <div className="relative mx-auto max-w-6xl px-4 pb-8">
+        <h2 className="mb-3 text-sm text-muted">Indicadores de trajetória</h2>
         <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {p.destaques.map((d) => (
-            <div key={d.label} className="bg-surface px-5 py-5">
-              <dt className="text-sm text-muted">{d.label}</dt>
+            <div key={d.label} className="flex flex-col-reverse justify-end bg-surface px-5 py-5">
+              <dt className="mt-1 text-sm text-muted">{d.label}</dt>
               <dd className="font-display text-3xl font-semibold text-accent">{d.valor}</dd>
             </div>
           ))}
@@ -89,69 +89,94 @@ export function Hero() {
 export function PowerUp() {
   const u = p.powerup;
   return (
-    <Section id="power-up" title={u.titulo}>
+    <Section id="power-up" title={u.titulo} intro={u.intro}>
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <figure className="self-start overflow-hidden rounded-2xl border border-line">
           <Image src={u.fotos[0].src} alt={u.fotos[0].alt} width={1280} height={721} sizes="(max-width: 1024px) 100vw, 640px" className="h-auto w-full" />
         </figure>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {u.texto.map((t) => <p key={t} className="text-muted leading-relaxed">{t}</p>)}
-          <div className="grid grid-cols-3 gap-2">
-            {u.numeros.map((n) => (
-              <div key={n.label} className="rounded-xl border border-line bg-surface p-3">
-                <div className="font-display text-2xl font-semibold text-accent">{n.valor}</div>
-                <div className="text-xs text-muted">{n.label}</div>
-              </div>
-            ))}
-          </div>
-          <div>
-            <p className="mb-2 text-sm text-muted">Ganho de ROI por ação de cobrança (p.p.)</p>
-            <ul className="space-y-1.5">
-              {u.porAcao.map((a) => (
-                <li key={a.acao} className="grid grid-cols-[80px_1fr_56px] items-center gap-2 text-sm">
-                  <span>{a.acao}</span>
-                  <span className="h-2 rounded-full bg-surface-2">
-                    <span className="block h-2 rounded-full bg-accent" style={{ width: `${(parseFloat(a.pp.replace(",", ".")) / 12.02) * 100}%` }} />
-                  </span>
-                  <span className="text-right tabular-nums">{a.pp}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <h3 className="font-display text-lg font-semibold">Resultados do projeto</h3>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {u.numeros.map((n) => (
+              <div key={n.valor} className="flex flex-col-reverse justify-end rounded-xl border border-line bg-surface p-4">
+                <dt className="mt-1 text-sm text-muted leading-snug">{n.label}</dt>
+                <dd className="font-display text-3xl font-semibold text-accent">{n.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3 className="font-display text-lg font-semibold">Evolução do ROI por ação de cobrança</h3>
+          <table className="mt-4 w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th className="py-2 font-normal">Ação</th>
+                <th className="py-2 text-right font-normal">Ganho de ROI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {u.porAcao.map((a) => (
+                <tr key={a.acao} className="border-b border-line/60">
+                  <td className="py-2">
+                    <div>{a.acao}</div>
+                    <div className="mt-1 h-1.5 rounded-full bg-surface-2" aria-hidden>
+                      <div className="h-1.5 rounded-full bg-accent" style={{ width: `${(parseFloat(a.pp.replace(",", ".")) / 12.02) * 100}%` }} />
+                    </div>
+                  </td>
+                  <td className="py-2 pl-4 text-right align-top tabular-nums">{a.pp} p.p.</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {u.fotos.slice(1).map((f) => (
           <figure key={f.src} className="overflow-hidden rounded-2xl border border-line">
             <Image src={f.src} alt={f.alt} width={800} height={600} sizes="(max-width: 640px) 100vw, 560px" className="h-auto w-full" />
           </figure>
         ))}
       </div>
+      <p className="mt-3 text-sm italic text-muted">{u.legendaFotos}</p>
     </Section>
-  );
-}
-
-function ProblemaSolucao({ itens }: { itens: [string, string][] }) {
-  return (
-    <div className="grid gap-6 md:grid-cols-3">
-      {itens.map(([t, d]) => (
-        <div key={t} className="border-l-2 border-accent pl-4">
-          <h3 className="font-display text-lg font-semibold">{t}</h3>
-          <p className="mt-1 text-muted leading-relaxed">{d}</p>
-        </div>
-      ))}
-    </div>
   );
 }
 
 export function CaseBI() {
   const c = p.caseBI;
   return (
-    <Section id="bi" title="Painel diário de corte e recorte"
-      intro="A versão original roda em Power BI todos os dias na gestão de cobrança. Recriei aqui o mesmo painel com dados fictícios: use os filtros.">
-      <ProblemaSolucao itens={[["Problema", c.problema], ["Solução", c.solucao], ["Impacto", c.impacto]]} />
+    <Section id="bi" title={c.titulo} intro={c.intro}>
+      <div className="max-w-3xl space-y-4 text-muted leading-relaxed">
+        {c.contexto.map((t) => <p key={t}>{t}</p>)}
+      </div>
+      <div className="mt-10 grid items-start gap-10 md:grid-cols-2">
+        <div className="border-l-2 border-accent pl-4">
+          <h3 className="font-display text-lg font-semibold">O problema</h3>
+          {c.problema.map((t) => <p key={t} className="mt-2 text-muted leading-relaxed">{t}</p>)}
+        </div>
+        <div className="border-l-2 border-accent pl-4">
+          <h3 className="font-display text-lg font-semibold">A solução</h3>
+          <p className="mt-2 text-muted leading-relaxed">{c.solucao}</p>
+          <ul className="mt-3 space-y-2 leading-relaxed">
+            {c.recursos.map(([t, d]) => (
+              <li key={t} className="text-muted"><span className="font-medium text-ink">{t}:</span> {d}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <div className="mt-10"><CorteDashboard /></div>
-      <div className="mt-6"><Tags items={c.stack} /></div>
+      <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
+        <h3 className="font-display text-lg font-semibold">Impacto na gestão</h3>
+        <p className="mt-2 max-w-3xl text-muted leading-relaxed">{c.impacto}</p>
+        <p className="mt-4 text-sm"><span className="text-muted">Tecnologias:</span> {c.stack.join(" · ")}</p>
+      </div>
     </Section>
   );
 }
