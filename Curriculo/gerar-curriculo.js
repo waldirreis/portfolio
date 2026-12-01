@@ -50,7 +50,7 @@ const cv = {
   ],
   formacao: [
     ["Análise e Desenvolvimento de Sistemas", "UNDB | Em andamento", "(08/2026 – Previsão: 08/2028)"],
-    ["MBA em Gestão Lean", "Em conclusão (TCC)", ""],
+    ["Pós-graduação em Gestão Lean", "Em conclusão (TCC)", ""],
     ["Especialização em Ciência de Dados", "UNIASSELVI", "(2022 – 2024)"],
     ["Bacharelado em Administração de Empresas", "UNDB (2011 – 2014) e FACEM (2015 – 2016)", ""],
   ],

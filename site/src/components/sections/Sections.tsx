@@ -71,17 +71,6 @@ export function Hero() {
           </svg>
         </div>
       </div>
-      <div className="relative mx-auto max-w-6xl px-4 pb-8">
-        <h2 className="mb-3 text-sm text-muted">Indicadores de trajetória</h2>
-        <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {p.destaques.map((d) => (
-            <div key={d.label} className="flex flex-col-reverse justify-end bg-surface px-5 py-5">
-              <dt className="mt-1 text-sm text-muted">{d.label}</dt>
-              <dd className="font-display text-3xl font-semibold text-accent">{d.valor}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   );
 }
@@ -196,7 +185,7 @@ export function CaseERP() {
   const c = p.caseERP;
   return (
     <Section id="software" title={c.titulo} intro={c.subtitulo}>
-      <div className="inline-flex items-baseline gap-4 rounded-2xl border border-line bg-surface px-6 py-5">
+      <div className="inline-flex items-center gap-4 rounded-2xl border border-line bg-surface px-6 py-5">
         <span className="font-display text-5xl font-semibold text-accent">{c.numeros[0].valor}</span>
         <span className="max-w-xs text-muted">{c.numeros[0].label}</span>
       </div>

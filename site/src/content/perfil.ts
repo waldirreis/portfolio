@@ -14,11 +14,6 @@ export const perfil = {
   headline: "Conecto negócio, dados e tecnologia para transformar desafios em resultados.",
   heroTexto:
     "Administrador, especialista em Ciência de Dados, com mais de 15 anos de experiência no setor de energia, atuando na liderança de projetos, gestão de equipes e transformação de processos por meio de dados e tecnologia.",
-  destaques: [
-    { valor: "+8,6 p.p.", label: "de evolução no ROI do Smart Collection (2024 vs. 2023)" },
-    { valor: "7 meses", label: "de payback do projeto" },
-    { valor: "15+ anos", label: "de experiência em negócio, dados e gestão de projetos" },
-  ],
   contato: {
     email: "waldir.reis2@gmail.com",
     telefone: "(98) 98406-7989",
@@ -153,7 +148,7 @@ export const perfil = {
   ],
   formacao: [
     { curso: "Análise e Desenvolvimento de Sistemas", instituicao: "UNDB", periodo: "2026 – 2028 (em andamento)" },
-    { curso: "MBA em Gestão Lean", instituicao: "", periodo: "Em conclusão (TCC)" },
+    { curso: "Pós-graduação em Gestão Lean", instituicao: "", periodo: "Em conclusão (TCC)" },
     { curso: "Especialização em Ciência de Dados", instituicao: "UNIASSELVI", periodo: "2022 – 2024" },
     { curso: "Bacharelado em Administração", instituicao: "UNDB / FACEM", periodo: "2011 – 2016" },
   ],
