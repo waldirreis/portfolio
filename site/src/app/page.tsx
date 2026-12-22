@@ -1,4 +1,4 @@
-import { CaseBI, CaseERP, Contato, Hero, Nav, PowerUp, Trajetoria } from "@/components/sections/Sections";
+import { CaseBI, CaseERP, CaseTCD, Contato, Hero, Nav, PowerUp, Trajetoria } from "@/components/sections/Sections";
 export default function Home() {
   return (
     <>
@@ -7,6 +7,7 @@ export default function Home() {
         <Hero />
         <PowerUp />
         <CaseBI />
+        <CaseTCD />
         <CaseERP />
         <Trajetoria />
         <Contato />

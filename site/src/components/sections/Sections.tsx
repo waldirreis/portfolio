@@ -28,6 +28,7 @@ export function Nav() {
   const links = [
     ["#power-up", "Power UP"],
     ["#bi", "Dashboard"],
+    ["#automacao", "Automação"],
     ["#software", "Software"],
     ["#trajetoria", "Sobre mim"],
   ];
@@ -178,6 +179,69 @@ function Lista({ titulo, itens, cols }: { titulo: string; itens: string[]; cols?
         {itens.map((d) => <li key={d} className="flex gap-2"><span className="text-accent" aria-hidden>✓</span><span>{d}</span></li>)}
       </ul>
     </div>
+  );
+}
+
+export function CaseTCD() {
+  const c = p.caseTCD;
+  const [pagina, ...detalhes] = c.imagens;
+  return (
+    <Section id="automacao" title={c.titulo} intro={c.intro}>
+      <p className="max-w-3xl text-muted leading-relaxed">{c.contexto}</p>
+
+      <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+        {c.numeros.map((n) => (
+          <div key={n.valor} className="flex flex-col-reverse justify-end rounded-xl border border-line bg-surface p-4">
+            <dt className="mt-1 text-sm text-muted leading-snug">{n.label}</dt>
+            <dd className="font-display text-3xl font-semibold text-accent">{n.valor}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-12 grid items-start gap-10 md:grid-cols-2">
+        <div className="border-l-2 border-accent pl-4">
+          <h3 className="font-display text-lg font-semibold">O problema</h3>
+          {c.problema.map((t) => <p key={t} className="mt-2 text-muted leading-relaxed">{t}</p>)}
+        </div>
+        <div className="border-l-2 border-accent pl-4">
+          <h3 className="font-display text-lg font-semibold">A solução</h3>
+          <p className="mt-2 text-muted leading-relaxed">{c.solucao}</p>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed marker:text-accent">
+            {c.etapas.map(([t, d]) => (
+              <li key={t} className="text-muted"><span className="font-medium text-ink">{t}:</span> {d}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <h3 className="mt-12 font-display text-lg font-semibold">Como a leitura funciona</h3>
+      <div className="mt-4 grid items-start gap-4 md:grid-cols-[0.8fr_1.2fr]">
+        <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <Image src={pagina.src} alt={pagina.alt} width={pagina.w} height={pagina.h} sizes="(max-width: 768px) 100vw, 440px" className="h-auto w-full" />
+          <figcaption className="p-3 text-sm text-muted">{pagina.legenda}</figcaption>
+        </figure>
+        <div className="grid gap-4">
+          {detalhes.map((i) => (
+            <figure key={i.src} className="overflow-hidden rounded-2xl border border-line bg-surface">
+              <Image src={i.src} alt={i.alt} width={i.w} height={i.h} sizes="(max-width: 768px) 100vw, 660px" className="h-auto w-full" />
+              <figcaption className="p-3 text-sm text-muted">{i.legenda}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 text-sm italic text-muted">{c.legendaImagens}</p>
+
+      <div className="mt-12">
+        <Lista titulo="Validação e confiabilidade" itens={c.validacao} cols />
+      </div>
+
+      <div className="mt-12 rounded-2xl border border-line bg-surface p-6">
+        <h3 className="font-display text-lg font-semibold">Resultado para o negócio</h3>
+        <p className="mt-2 max-w-3xl text-muted leading-relaxed">{c.economia}</p>
+        <p className="mt-1 text-sm italic text-muted">{c.economiaNota}</p>
+        <p className="mt-4 text-sm"><span className="text-muted">Tecnologias:</span> {c.stack.join(" · ")}</p>
+      </div>
+    </Section>
   );
 }
 

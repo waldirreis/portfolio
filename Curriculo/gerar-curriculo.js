@@ -10,7 +10,7 @@ const cv = {
   resumo:
     "Administrador, especialista em Ciência de Dados, com mais de 15 anos de experiência na Equatorial Energia, a primeira multi-utilities do Brasil, atuando na liderança de projetos, gestão de equipes e transformação de processos por meio de dados e tecnologia. Visão estratégica que conecta negócio, tecnologia e dados, transformando desafios operacionais em soluções, indicadores e resultados mensuráveis, com experiência em Power BI, SQL, Python, Snowflake e BigQuery aplicados a soluções analíticas, processamento de dados e automação de processos. Gerente do projeto Smart Collection, apresentado no Google Cloud Power UP 2025. Atualmente cursando Análise e Desenvolvimento de Sistemas e desenvolvendo aplicações web próprias, aprofundando conhecimentos em programação, arquitetura de soluções e engenharia de dados.",
   competencias:
-    "Power BI • DAX • SQL / PL/SQL • Python • Snowflake • BigQuery • ETL • Modelagem de Dados • FastAPI • Next.js • Excel • Business Intelligence • Analytics • Engenharia de Dados • KPI e Indicadores • Regras de Negócio • Automação de Processos • Gestão de Projetos e Equipes • Estratégia Comercial • Cobrança e Recuperação de Crédito • SAP Comercial • CRM",
+    "Power BI • DAX • SQL / PL/SQL • Python • OCR / OpenCV • Automação SAP GUI • Snowflake • BigQuery • ETL • Modelagem de Dados • FastAPI • Next.js • Excel • Business Intelligence • Analytics • Engenharia de Dados • KPI e Indicadores • Regras de Negócio • Automação de Processos • Gestão de Projetos e Equipes • Estratégia Comercial • Cobrança e Recuperação de Crédito • SAP Comercial • CRM",
   experiencia: [
     {
       cab: "Equatorial Energia | Gerente de Projetos", periodo: "(10/2022 – Atual)",
@@ -46,6 +46,7 @@ const cv = {
   ],
   projetos: [
     "SmartFarma WR — sistema web de gestão farmacêutica para a venda de medicamentos controlados (Python, FastAPI, SQLAlchemy, PostgreSQL/SQLite). Reduziu em 90% o tempo de atendimento até a concretização da venda e eliminou o retrabalho do responsável técnico no processo automatizado. Atendimento em tela única, baixa transacional de estoque por lotes com lógica FEFO, etiquetas inteligentes, relatórios, módulo do responsável técnico, auditoria completa e segurança com sessões no servidor, CSRF, CSP e PIN com bloqueio progressivo.",
+    "Classificador de TCDs — automação em Python que valida assinatura do devedor, testemunha e documento em termos de confissão de dívida, com processamento 100% local: robô de download no SAP GUI (SAP GUI Scripting), OCR (RapidOCR) e visão computacional (OpenCV) para medir o preenchimento dos campos, pipeline retomável em SQLite e relatório em Excel. Classificou cerca de 5,7 mil termos e 40 mil imagens, com 66% aptos à migração para fatura e cobrança por e-mail; validado com gabarito de 150 termos, sem falso positivo na assinatura do devedor. Economia estimada de cerca de R$ 190 mil por ano na distribuidora piloto.",
     "Portfólio com dashboard interativo — recriação em Next.js/TypeScript do painel diário de corte e recorte, com dados fictícios.",
   ],
   formacao: [

@@ -14,3 +14,8 @@ it("trajetória começa em 2009 com programa seletivo", () => {
 it("ROI do slide", () => {
   expect(perfil.powerup.numeros[0].valor).toBe("+8,6 p.p.");
 });
+it("case TCD anonimizado e com valores sinalizados como estimados", () => {
+  const t = JSON.stringify(perfil.caseTCD);
+  expect(t).not.toMatch(/equatorial|maranh|eqtl|\b40[1-6]\b/i);
+  expect(perfil.caseTCD.economiaNota).toMatch(/estimad/i);
+});

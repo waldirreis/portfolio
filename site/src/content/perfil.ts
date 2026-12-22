@@ -72,6 +72,46 @@ export const perfil = {
       "O painel passou a integrar o rito diário de acompanhamento da cobrança, permitindo identificar desvios com maior agilidade e apoiar a realocação de equipes de campo antes que os resultados comprometessem as metas mensais.",
     stack: ["Power BI", "Snowflake", "SQL"],
   },
+  caseTCD: {
+    titulo: "Classificador de TCDs",
+    intro: "Automação com OCR e visão computacional para validar milhares de termos assinados, com processamento 100% local.",
+    contexto:
+      "Para migrar clientes para a fatura e as notificações de cobrança por e-mail, era preciso confirmar, termo a termo, se cada Termo de Confissão de Dívida (TCD) estava assinado pelo devedor, tinha testemunha e vinha acompanhado do documento do cliente.",
+    problema: [
+      "A conferência era manual: abrir cada nota no SAP, ver anexo por anexo e pontuar. Na distribuidora piloto eram cerca de 5,7 mil termos e 40 mil imagens, quase todas fotos tiradas em campo, com rotação, sombra e qualidade variável.",
+      "Os anexos têm dados pessoais e não havia IA generativa aprovada para esse uso, então nenhum dado podia sair do ambiente interno.",
+    ],
+    solucao: "Desenvolvi em Python um pipeline em etapas independentes e retomáveis, com o progresso gravado em SQLite:",
+    etapas: [
+      ["Fila de trabalho", "leitura da base, remoção de duplicidades e definição do público elegível."],
+      ["Download automatizado", "robô em SAP GUI Scripting que abre cada nota e salva os anexos, apenas com operações de leitura."],
+      ["Identificação do anexo", "o OCR testa as rotações da imagem e reconhece a página de assinaturas, a primeira página e o documento do cliente."],
+      ["Medição dos campos", "a partir dos títulos impressos, o sistema recorta os campos de assinatura, apaga as linhas do formulário e mede o traço restante com OpenCV."],
+      ["Regras e relatório", "cada critério sai como Sim, Não ou Indeterminado, e cada termo recebe uma faixa (apto, apto com ressalva ou indeterminado) em uma planilha Excel."],
+    ],
+    numeros: [
+      { valor: "5,7 mil", label: "termos classificados automaticamente" },
+      { valor: "40 mil", label: "imagens processadas em CPU, sem nenhum dado sair do ambiente interno" },
+      { valor: "66%", label: "dos termos classificados como aptos: 27% aptos e 39% aptos com ressalva" },
+    ],
+    validacao: [
+      "Gabarito de 150 termos conferidos manualmente: 100 para calibrar os limiares e 50 reservados para uma única avaliação final.",
+      "Nenhum falso positivo na assinatura do devedor entre as 101 assinaturas confirmadas do gabarito.",
+      "Regra central: sem certeza sobre a assinatura do devedor, o termo fica sem classificação e não é migrado.",
+      "Após revisão por amostragem, a faixa \"não apto\" foi desligada por baixa precisão; já a ausência de testemunha teve 0 erro em 20 casos revisados.",
+      "Ajuste de desempenho no servidor: o tempo de leitura por imagem caiu cerca de 50% com a reconfiguração do motor de OCR.",
+    ],
+    economia:
+      "Economia estimada de cerca de R$ 190 mil por ano na distribuidora piloto, com reavisos de cobrança e faturas enviados por e-mail, e de cerca de R$ 450 mil por ano com a expansão para as demais distribuidoras.",
+    economiaNota: "Valores estimados e arredondados.",
+    legendaImagens: "Exemplo com uma página sintética, sem dados de clientes, processada pelo mesmo código do classificador.",
+    imagens: [
+      { src: "/img/tcd-ocr.jpg", w: 900, h: 1230, legenda: "1. O OCR reconhece o texto e localiza os títulos (em laranja).", alt: "Página sintética de um termo com as caixas de texto reconhecidas pelo OCR e os títulos Negociador, Devedor e Testemunha destacados" },
+      { src: "/img/tcd-campos.jpg", w: 1200, h: 490, legenda: "2. A partir dos títulos, o sistema recorta o campo do devedor e os de testemunha.", alt: "Recorte da área de assinaturas com o campo do devedor em azul e os campos de testemunha em laranja" },
+      { src: "/img/tcd-tinta.jpg", w: 900, h: 307, legenda: "3. As linhas impressas são apagadas e o traço restante é medido.", alt: "Campo do devedor original, a máscara do traço sem as linhas impressas e a faixa de colunas com tinta" },
+    ],
+    stack: ["Python", "RapidOCR (ONNX Runtime)", "OpenCV", "SAP GUI Scripting", "SQLite", "openpyxl", "pytest"],
+  },
   caseERP: {
     titulo: "SmartFarma WR",
     subtitulo:
@@ -155,7 +195,7 @@ export const perfil = {
   competencias: [
     { grupo: "Inteligência de negócio", itens: ["Power BI", "DAX", "SQL / PL-SQL", "Excel"] },
     { grupo: "Exploração e integração de dados", itens: ["Snowflake", "BigQuery", "ETL"] },
-    { grupo: "Automação e desenvolvimento de aplicações", itens: ["Python", "Streamlit", "FastAPI", "SQLAlchemy", "Next.js / TypeScript", "Git"] },
+    { grupo: "Automação e desenvolvimento de aplicações", itens: ["Python", "OCR e visão computacional (OpenCV)", "Automação do SAP GUI", "Streamlit", "FastAPI", "SQLAlchemy", "Next.js / TypeScript", "Git"] },
     { grupo: "Negócio e gestão", itens: ["Gestão de projetos e equipes", "KPIs e metas", "Estratégia comercial", "Cobrança e recuperação de crédito", "SAP Comercial / CRM"] },
   ],
   idiomas: "Português nativo · Inglês intermediário · Espanhol básico",
